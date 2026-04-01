@@ -1,0 +1,65 @@
+name: Deployment Skeleton
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+    inputs:
+      target_environment:
+        description: "Target environment class"
+        required: true
+        default: "non_prod"
+        type: choice
+        options:
+          - non_prod
+          - prod
+
+jobs:
+  deploy:
+    name: Build and Deploy (Template)
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Resolve environment mapping
+        run: |
+          # Map branch or manual input to <DEPLOY_ENVIRONMENT>
+          # Export generic variables only
+          echo "DEPLOY_ENVIRONMENT=<SET_ME>" >> "$GITHUB_ENV"
+
+      - name: Authenticate cloud provider
+        run: |
+          # Authenticate using <CLOUD_DEPLOY_CREDENTIALS> or OIDC
+          echo "Authenticate here"
+
+      - name: Build and push images
+        run: |
+          # Build image: service_alpha
+          # Build image: service_beta
+          # Build image: worker_alpha
+          # Push tags to <CONTAINER_REGISTRY>
+          echo "Build/push placeholder"
+
+      - name: Terraform init/plan/apply
+        run: |
+          # terraform init with <TF_STATE_BACKEND>
+          # terraform plan with placeholder vars
+          # terraform apply after approval policy
+          echo "Terraform placeholder"
+
+      - name: Optional functions deploy
+        run: |
+          # Configure runtime function vars
+          # Deploy serverless functions
+          echo "Functions placeholder"
+
+      - name: Smoke checks
+        run: |
+          # Run health checks against <PUBLIC_BASE_URL>
+          echo "Smoke test placeholder"
